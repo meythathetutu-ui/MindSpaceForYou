@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindSpace 🌿</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --soft-pink:#F9D7E4;
+      --matcha:#9ACCA6;
+      --deep-matcha:#2e4d36;
+      --card-bg:#f5f5f5;
+      --white:#ffffff;
+    }
+    /* === Base === */
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Quicksand',sans-serif;
+      background:var(--soft-pink);
+      color:#333;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    h1,h2{font-family:'Playfair Display',serif;color:var(--deep-matcha);margin:0}
+    a{color:var(--matcha);text-decoration:none}
+
+    /* Header / hero */
+    header.hero{
+      background: linear-gradient(180deg,var(--soft-pink) 0%, var(--matcha) 100%);
+      text-align:center;
+      padding:48px 16px 64px;
+      border-bottom-left-radius:24px;
+      border-bottom-right-radius:24px;
+    }
+    header.hero h1{font-size:2.6rem;margin-bottom:6px}
+    header.hero p{font-size:1.05rem;max-width:900px;margin:0 auto;color:#2b2b2b}
+    .top-send {
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .top-send input[type="text"], .top-send textarea{
+      width:60%;
+      max-width:520px;
+      min-width:230px;
+      padding:12px 14px;
+      border-radius:24px;
+      border:none;
+      outline:none;
+      font-size:1rem;
+      resize:vertical;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    }
+    .top-send textarea{height:90px;border-radius:14px;padding:12px}
+
+    .send-btn {
+      background:var(--matcha);
+      color:var(--white);
+      border:none;
+      padding:12px 18px;
+      border-radius:999px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(0,0,0,0.08);
+      transition:transform .12s ease, background .12s ease;
+    }
+    .send-btn:hover{transform:translateY(-2px);background:#80b78e}
+
+    /* container sections */
+    .container{
+      max-width:820px;
+      margin:22px auto;
+      padding:0 16px;
+    }
+    section.card {
+      background:var(--white);
+      padding:20px;
+      border-radius:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+      margin-bottom:18px;
+    }
+    section.card h2{font-size:1.3rem;text-align:center;margin-bottom:8px}
+
+    /* community feed */
+    .feed ul{list-style:none;padding:0;margin:0}
+    .feed li{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:12px;
+      background:var(--card-bg);
+      border-radius:12px;
+      margin:12px 0;
+    }
+    .worry-text{flex:1;text-align:left;font-size:1rem;color:#222;padding-right:8px}
+    .reply-btn{
+      background:var(--soft-pink);
+      border:2px solid var(--matcha);
+      padding:8px 12px;border-radius:12px;font-weight:600;cursor:pointer;
+      transition:all .12s ease;
+    }
+    .reply-btn:hover{background:var(--matcha);color:#fff}
+
+    /* Worry Space (cards) */
+    .worry-space { margin-top:8px }
+    .card-item{
+      background:var(--card-bg);
+      padding:12px;
+      border-radius:12px;
+      text-align:left;
+      margin:12px 0;
+      box-shadow:0 6px 10px rgba(0,0,0,0.04);
+    }
+    .card-item .meta{
+      font-size:0.82rem;color:#666;margin-bottom:6px;
+      display:flex;gap:8px;align-items:center;
+    }
+    .card-item .meta small{color:#8a8a8a}
+    .card-item p{margin:0;font-size:1rem;color:#1f1f1f;white-space:pre-wrap}
+    .in-response{
+      font-style:italic;color:#444;background:#fff;padding:8px;border-radius:10px;margin-bottom:8px;border-left:3px solid var(--matcha);
+    }
+
+    /* tiny avatar (if provided) */
+    .avatar{
+      width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.08)
+    }
+
+    /* form embed area */
+    .form-embed{
+      margin-top:14px;
+      width:100%;
+      border-radius:12px;
+      overflow:hidden;
+    }
+    .form-embed iframe{width:100%;height:760px;border:none;display:block}
+
+    /* reply box inline */
+    .reply-box{
+      display:flex;gap:8px;margin-top:8px;align-items:flex-start;
+    }
+    .reply-box textarea{flex:1;padding:8px;border-radius:10px;border:1px solid #eee}
+    .reply-box .reply-submit{background:var(--matcha);color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer}
+
+    /* footer */
+    footer{
+      text-align:center;padding:22px 8px;margin-top:18px;color:#5a5a5a;font-size:0.95rem;
+    }
+    .credits{color:#9a9a9a;font-size:0.82rem;margin-top:8px}
+    /* small responsive fixes */
+    @media (max-width:640px){
+      .top-send input[type="text"], .top-send textarea{width:90%}
+      .worry-space{width:94%}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HERO (original design) -->
+  <header class="hero">
+    <h1>🌿 MindSpace 🌸</h1>
+    <p>A safe corner for students to share worries & support each other 💌</p>
+
+    <!-- TOP SEND (stays visible; user types here and clicks Send) -->
+    <div class="top-send" style="margin-top:20px;">
+      <textarea id="topInput" placeholder="Type your worry here… (anonymous) — then click Send to post to Worry Space" aria-label="Type your worry here"></textarea>
+      <button id="sendBtn" class="send-btn">Send</button>
+    </div>
+  </header>
+
+  <!-- ABOUT / WHY -->
+  <div class="container">
+    <section class="card about">
+      <h2>Why MindSpace?</h2>
+      <p style="margin-top:10px">
+        Your mental health matters. 💚 This space was created to help students anonymously release their worries, while giving others the chance to listen and respond with kindness. Together we build comfort, understanding, and hope. 🌱
+      </p>
+    </section>
+
+    <!-- COMMUNITY Worries & Support (unchanged look) -->
+    <section class="card feed">
+      <h2>Community Worries & Support</h2>
+      <ul id="communityList">
+        <!-- We'll render default community worries here (static) -->
+      </ul>
+    </section>
+
+    <!-- Embedded Google Form (keeps original idea) -->
+    <section class="card">
+      <h2>Share Your Thoughts (Google Form)</h2>
+      <p style="margin-top:6px;font-size:0.95rem;color:#555">You can also submit using the official form — all saved to your Google Sheet.</p>
+      <div class="form-embed">
+        <!-- Your exact embed code (you gave earlier) -->
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfYCGXwqp0YO9svL_JAi-WckY5MY1ILxRdXMsA43HXK8tYz_A/viewform?embedded=true" width="640" height="510" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+      </div>
+    </section>
+
+    <!-- WORRY SPACE: NEW interactive cards area -->
+    <section class="card worry-space">
+      <h2>Worry Space</h2>
+      <p style="margin-top:8px;color:#666">All worries and replies appear here. Everything stays saved (locally) so the community can look back and support each other.</p>
+
+      <div id="worryList" style="margin-top:14px">
+        <!-- cards will be injected here -->
+      </div>
+    </section>
+
+    <footer>
+      <div>Made with 💚 for students everywhere.</div>
+      <div class="credits">Credits: arujan · berrin · idil · sundus · aysha · ilhan · meytha</div>
+    </footer>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * MindSpace interactive logic
+     * - Posts are stored in localStorage under key "mindspace_posts"
+     * - Post schema:
+     *   { id, text, avatarUrl (optional), timestamp, replyTo (null or id) }
+     *
+     * Behavior:
+     * - Top Send: creates a new post (replyTo = null)
+     * - Community feed: static starter posts that can be replied to — replies create posts with replyTo -> original id
+     * - Worry Space displays posts as cards, replies show "In response to: 'original text'"
+     * - Everything updates instantly and is persisted in localStorage
+     *************************************************************************/
+
+    // helper: generate unique id
+    function uid(){return 'id_' + Math.random().toString(36).slice(2,9)}
+
+    // localStorage helpers
+    const STORAGE_KEY = 'mindspace_posts'
+    function loadPosts(){
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+        return raw ? JSON.parse(raw) : null
+      } catch(e){ console.warn('Failed to parse storage',e); return null }
+    }
+    function savePosts(arr){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr))
+    }
+
+    // initial community items (unchanged look) — these will be available to reply to.
+    // If the user already has posts saved, we won't overwrite them.
+    const starterCommunity = [
+      { id: 'c1', text: 'Exams are overwhelming me…', timestamp: Date.now()-1000*60*60*24*2 },
+      { id: 'c2', text: 'I feel homesick and alone.', timestamp: Date.now()-1000*60*60*24*3 },
+      { id: 'c3', text: "I can't balance school and activities.", timestamp: Date.now()-1000*60*60*24*4 }
+    ]
+
+    // Ensure posts array exists
+    let posts = loadPosts()
+    if(!posts){
+      // initialize from starters (keep them as posts if fresh)
+      posts = starterCommunity.map(p => ({ id:p.id, text:p.text, avatarUrl:null, timestamp:p.timestamp, replyTo:null }))
+      savePosts(posts)
+    }
+
+    // Render community list (static-looking but replyable)
+    const communityListEl = document.getElementById('communityList')
+    function renderCommunity(){
+      communityListEl.innerHTML = ''
+      // show the community posts (top-level posts from starterCommunity)
+      const commPosts = posts.filter(p => starterCommunity.some(s=>s.id===p.id))
+      commPosts.forEach(p => {
+        const li = document.createElement('li')
+        li.innerHTML = `
+          <div class="worry-text">${escapeHtml(p.text)}</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="reply-btn" data-id="${p.id}">Reply</button>
+          </div>`
+        communityListEl.appendChild(li)
+      })
+      // attach handlers for reply buttons
+      communityListEl.querySelectorAll('.reply-btn').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const id = e.currentTarget.dataset.id
+          openInlineReply(id, e.currentTarget.closest('li'))
+        })
+      })
+    }
+
+    // render Worry Space cards (all posts except the starter community posts repeated? We'll show all posts, including replies and original posts)
+    const worryListEl = document.getElementById('worryList')
+    function renderWorrySpace(){
+      // sort posts by timestamp ascending (older first) or descending? We'll show newest first.
+      const sorted = posts.slice().sort((a,b)=>b.timestamp - a.timestamp)
+      worryListEl.innerHTML = ''
+      sorted.forEach(p=>{
+        const card = document.createElement('div')
+        card.className = 'card-item'
+        // Build card inner HTML
+        let metaTime = new Date(p.timestamp).toLocaleString()
+        let avatarHtml = ''
+        if(p.avatarUrl){
+          avatarHtml = `<img class="avatar" src="${escapeHtmlAttr(p.avatarUrl)}" alt="avatar">`
+        }
+        // if it's a reply to another post, show the referenced text above
+        let inResponseHtml = ''
+        if(p.replyTo){
+          const original = posts.find(x=>x.id === p.replyTo)
+          if(original){
+            inResponseHtml = `<div class="in-response">In response to: “${escapeHtml(original.text)}”</div>`
+          } else {
+            inResponseHtml = `<div class="in-response">In response to: “(original message deleted)”</div>`
+          }
+        }
+        card.innerHTML = `
+          <div class="meta" style="justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px">
+              ${avatarHtml}
+              <small>${metaTime}</small>
+            </div>
+            <div>
+              <button class="reply-btn" data-id="${p.id}">Reply</button>
+            </div>
+          </div>
+          ${inResponseHtml}
+          <p>${escapeHtml(p.text)}</p>
+        `
+        worryListEl.appendChild(card)
+      })
+
+      // attach reply handlers for all reply buttons inside worry space
+      worryListEl.querySelectorAll('.reply-btn').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          const id = e.currentTarget.dataset.id
+          // find the card element and open an inline reply box below it
+          const cardEl = e.currentTarget.closest('.card-item')
+          openInlineReply(id, cardEl)
+        })
+      })
+    }
+
+    // helper: open an inline reply input beneath an element
+    function openInlineReply(targetId, anchorEl){
+      // remove any existing inline reply boxes first
+      document.querySelectorAll('.reply-box').forEach(n=>n.remove())
+      // create reply box
+      const box = document.createElement('div')
+      box.className = 'reply-box'
+      box.innerHTML = `
+        <textarea placeholder="Write a supportive reply… (anonymous)" aria-label="Reply text"></textarea>
+        <button class="reply-submit">Send Reply</button>
+      `
+      // if anchorEl is a <li> inside community, we append reply box after that li
+      anchorEl.insertAdjacentElement('afterend', box)
+
+      // focus
+      box.querySelector('textarea').focus()
+
+      // handler
+      box.querySelector('.reply-submit').addEventListener('click', ()=>{
+        const txt = box.querySelector('textarea').value.trim()
+        if(!txt){ alert('Please write something before sending.'); return; }
+        // create reply post
+        const newPost = {
+          id: uid(),
+          text: txt,
+          avatarUrl: null,
+          timestamp: Date.now(),
+          replyTo: targetId
+        }
+        posts.push(newPost)
+        savePosts(posts)
+        renderWorrySpace()
+        renderCommunity() // in case we need to show counts or something
+        box.remove()
+        // scroll to the newly created reply card
+        setTimeout(()=> {
+          const firstCard = worryListEl.querySelector('.card-item')
+          if(firstCard) firstCard.scrollIntoView({behavior:'smooth', block:'center'})
+        },200)
+      })
+    }
+
+    // top send button (creates new post with replyTo = null)
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+      const txt = document.getElementById('topInput').value.trim()
+      if(!txt){ alert('Please type your worry before sending.'); return; }
+      const newPost = { id: uid(), text: txt, avatarUrl: null, timestamp: Date.now(), replyTo: null }
+      posts.push(newPost)
+      savePosts(posts)
+      renderWorrySpace()
+      // clear input
+      document.getElementById('topInput').value = ''
+      // scroll down to Worry Space newest item
+      setTimeout(()=> {
+        const firstCard = worryListEl.querySelector('.card-item')
+        if(firstCard) firstCard.scrollIntoView({behavior:'smooth', block:'center'})
+      },200)
+    })
+
+    // utility: HTML-escape to avoid injection
+    function escapeHtml(str){
+      if(!str && str!==0) return ''
+      return String(str)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#39;')
+    }
+    function escapeHtmlAttr(str){
+      return escapeHtml(str).replace(/"/g,'&quot;')
+    }
+
+    // Initial render
+    renderCommunity()
+    renderWorrySpace()
+
+    /*******************************
+     * OPTIONAL: helper functions
+     * - clearStorage() to reset (dev only)
+     *******************************/
+    // Uncomment to clear storage for testing:
+    // localStorage.removeItem(STORAGE_KEY)
+  </script>
+</body>
+</html>
